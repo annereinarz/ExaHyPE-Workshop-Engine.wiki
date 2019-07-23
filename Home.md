@@ -51,7 +51,7 @@ output-directory const  = ./Demonstrators/SWE
 
 ## `computational-domain`
  * Here we define the number of dimensions, the simulated domain and the physical end time of the application
- * The SWE are defined in two dimensions we want to do our simulation on the cube ```math[-0.5,0.5]^2 ```and for one second:
+ * The SWE are defined in two dimensions we want to do our simulation on the cube `[-0.5,0.5]^2` and for one second:
 
 ```javascript
   computational-domain
@@ -64,9 +64,9 @@ output-directory const  = ./Demonstrators/SWE
 
 ## `solver ADER-DG` ... 
  * This region defines the characteristics of the simulated PDE and the used solver.
- * `variables const` By looking at the formula you see that the SWE consist of 3 quantities $'h,hu,hv'$ which we will denote with h and a vector p of length 2.
+ * `variables const` By looking at the formula you see that the SWE consist of 3 quantities 'h,hu,hv' which we will denote with h and a vector p of length 2.
  * `order const` The polynomial degreee of the high order representation. We'll use order 3.
- * `maximum-mesh-size` The maximum size of a single cell. ExaHyPE always has to hold a power of 3 cells in one dimension<sup>1</sup>. By setting this value you define an lower limit for the number of cells which is the rounded up to the next power of 3. For our example setting `maximum-mesh-size` to 0.05 gives us a theoretical number of 20 cells in one dimension. The next power of three is 27, so our mesh will end up with 27 cells in each dimension and a mesh size of $`\frac{1}{27}`$.
+ * `maximum-mesh-size` The maximum size of a single cell. ExaHyPE always has to hold a power of 3 cells in one dimension<sup>1</sup>. By setting this value you define an lower limit for the number of cells which is the rounded up to the next power of 3. For our example setting `maximum-mesh-size` to 0.05 gives us a theoretical number of 20 cells in one dimension. The next power of three is 27, so our mesh will end up with 27 cells in each dimension and a mesh size of `1/27`
  * `type const` Here you can choose between a linear or nonlinear PDE. SWE are nonlinear (as the flux is).
  * `terms const` The type of terms that occur in the PDE system. SWE only hold a flux.
 
@@ -162,7 +162,7 @@ void SWE::SWE_ADERDG::flux(const double* const Q,double** F) {
 ```
 ## Eigenvalues
 
-The eigenvalues can directly be taken from upper mathematical formulation. They need to passed with respect to the dimension defined by the argument `const int d`. For $`d=0`$ in x and $`d=1`$ in y (in 3D we additionally get $`d=2`$ in z).
+The eigenvalues can directly be taken from upper mathematical formulation. They need to passed with respect to the dimension defined by the argument `const int d`. For `d=0` in x and `d=1` in y (in 3D we additionally get `d=2` in z).
 
 In our case d defines the considered velocity field.
 
