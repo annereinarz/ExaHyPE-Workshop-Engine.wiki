@@ -2,7 +2,7 @@ On this site we want to give a short introduction on how to implement a new set 
 
 # The Shallow Water Equations
 The system of hyperbolic PDEs we regard are the Shallow Water Equations ([wiki](https://en.wikipedia.org/wiki/Shallow_water_equations))
-The Shallow Water Equations (SWE)model the flow of flat water. The equations neglect any vertical velocities, which is as sufficient approximation as long as the the height of the water is significantly smaller than the regarded domain. We thus only need to consider the water height $`h`$ and velocitys in $`x`$ any $`y`$ dimension, $`u`$ and $`v`$.
+The Shallow Water Equations (SWE) model the flow of flat water. The equations neglect any vertical velocities, which is as sufficient approximation as long as the the height of the water is significantly smaller than the regarded domain. We thus only need to consider the water height `h` and velocities in `x` any `y` dimension, `u` and `v`.
 
 In conservative form the SWE are defined as: 
 ```math
@@ -86,6 +86,7 @@ output-directory const  = ./Demonstrators/SWE
 <sup>1</sup> The explanation for this takes too long at this point, but believe me there is a reason.
 
 ## Adding a plotter
+ * Plotting is part of the solver, so we place the plotter into the solver block.
  * In this example we add a simple vtk output plotter which is sufficient for our needs.
  * Place these lines after `language const` and before `end solver`: 
 
@@ -106,9 +107,9 @@ To generate the code body apply the toolkit to the specification file we just cr
 ./Toolkit/toolkit.sh Demonstrators/SWE/SWE_ADERDG.exahype
 ```
 
-The Toolit will end with `setup build environment ... ok` if it terminated successful, else you'll receive a detailed error message.
+The Toolkit will end without output if it terminated successful, otherwise you'll receive a detailed error message.
 
-Go back to ApplicationExamples/SWE/  you should see a new folder SWE_ADERDG which is the one we defined in `output-directory const`.
+Go back to Demonstrators/SWE/.
 This folder should contain several automatically generated files:
 
 ```sh
@@ -124,7 +125,7 @@ If you take look at the corresponding header (SWE_ADERDG.h) you see the function
 ```c++
    void adjustPointSolution(const double* const x,const double t,const double dt,double* Q) final override;
    void eigenvalues(const double* const Q,const int d,double* lambda) final override;
-   void boundaryValues(const double* const x,const double t,const double dt,const int faceIndex,const int normalNonZero,const double * const fluxIn,const double* const stateIn,double *fluxOut,double* stateOut) final override;
+       void boundaryValues(const double* const x,const double t,const double dt,const int faceIndex,const int direction,const double * const fluxIn,const double* const stateIn, const double* const gradStateIn,double *fluxOut,double* stateOut) final override;
    void flux(const double* const Q,double** F) final override;
 ```
 ## Flux implementation and Variables class
@@ -166,11 +167,11 @@ The eigenvalues can directly be taken from upper mathematical formulation. They 
 In our case d defines the considered velocity field.
 
 ```c++
-void SWE::SWE_ADERDG::eigenvalues(const double* const Q,const int d,double* lambda) {                                                                                                                                                       
+void SWE::SWE_ADERDG::eigenvalues(const double* const Q,const int direction,double* lambda) {                                                                                                                                                       
   ReadOnlyVariables vars(Q);
   Variables eigs(lambda);
 
-  double u = vars.p(d)/vars.h();
+  double u = vars.p(direction)/vars.h();
   double c = std::sqrt(vars.h());
 
   eigs.h() = u - c;
@@ -199,13 +200,11 @@ In this short example we implement reflecting boundary conditions. For SWE this 
 
 The state can then be inverted by:
 
-```c++
-void SWE::SWE_ADERDG::boundaryValues(const double* const x,const double t,const double dt,const int faceIndex,const int normalNonZero,
-  const double * const fluxIn,const double* const stateIn, double *fluxOut,double* stateOut) {
+```c++void SWE::SWE_ADERDG::boundaryValues(const double* const x,const double t,const double dt,const int faceIndex,const int direction,const double* const fluxIn,const double* const stateIn,const double* const gradStateIn,double* const fluxOut,double* const stateOut) {
   // Dimensions                        = 2                                                                                                                                                                  
   // Number of variables + parameters  = 3 + 0                                                                                                                                                              
 
-  int normalZero = (normalNonZero+1) % 2;
+  int normalZero = (direction+1) % 2;
 
   ReadOnlyVariables in(stateIn) ;
   Variables out(stateOut);
