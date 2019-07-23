@@ -51,7 +51,7 @@ output-directory const  = ./Demonstrators/SWE
 
 ## `computational-domain`
  * Here we define the number of dimensions, the simulated domain and the physical end time of the application
- * The SWE are defined in two dimensions we want to do our simulation on the cube $`[-0.5,0.5]^2`$ and for one second:
+ * The SWE are defined in two dimensions we want to do our simulation on the cube ```math[-0.5,0.5]^2 ```and for one second:
 
 ```javascript
   computational-domain
