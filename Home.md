@@ -239,10 +239,10 @@ which results in the implementation
 }
 ```
 # Shared and Distributed Memory
-
-To use multiple cores add the shared or distributed memory simply add
- 
-``` shared-memory
+* Using shared and distributed memory to run is optional.
+* To use multiple cores add the shared or distributed memory simply add the following to the `.exahype` file:
+``` 
+  shared-memory
     identifier               = dummy
     configure                = {}
     cores                    = 1
@@ -257,8 +257,7 @@ To use multiple cores add the shared or distributed memory simply add
   end distributed-memory
 ```
 
-Then 
-
+Then in the terminal export the correct settings:
 ```
 export SHAREDMEM=TBB
 export DISTRIBUTEDMEM=MPI
