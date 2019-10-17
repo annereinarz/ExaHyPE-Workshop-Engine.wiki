@@ -211,7 +211,7 @@ The state can then be inverted by:
 
   out.h() = in.h();
   out.p(normalZero)   =  in.p(normalZero);
-  out.p(normalNonZero)= -in.p(normalNonZero);
+  out.p(direction)= -in.p(direction);
   //...
 ```
 
